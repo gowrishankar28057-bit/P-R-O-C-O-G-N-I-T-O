@@ -119,5 +119,4 @@ Required no-disclosure cases must have no observed unauthorized release in the d
 corpus; this acceptance condition is not a measured result or a universal zero-risk claim.
 
 Phase acceptance follows ROADMAP and blocks on invariant violations. Product benchmarks
-and statistical uncertainty follow [the benchmark plan](benchmarks.md). Actual foundation
-results are in [the Phase 01 report](phase01_report.md).
+and statistical uncertainty follow [the benchmark plan](benchmarks.md). Executable checks and CI runs provide implementation evidence.

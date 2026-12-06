@@ -55,5 +55,5 @@ security contracts. Unknown state, stale evidence and unsupported SQL are denial
 | Rejected alternatives and scope | [Architecture decisions](docs/architecture/decisions.md) |
 | Dependency compatibility | [Dependencies](docs/architecture/dependencies.md) |
 
-The README contains six target-design Mermaid diagrams. No diagram implies implemented
+The README and [workflow reference](docs/architecture/workflows.md) contain the target-design diagrams. No diagram implies implemented
 integration or that all leakage channels can be prevented.

@@ -1,37 +1,29 @@
 # Contributing
 
-Start with README, ARCHITECTURE, AGENTS, SECURITY and the active ROADMAP phase. Preserve
-the ten named boundaries and all four expected outcomes. Scope implementation changes
-to the accepted phase; significant architectural changes require an explicit decision
-record and owner approval. The frontend is undecided; preserve the existing MIT licence.
+Use Python 3.11–3.13 and install the development dependencies with:
 
-## Local workflow
+~~~console
+python -m pip install -e ".[dev]"
+make check
+~~~
 
-Use Python 3.11–3.13 and a dedicated environment. Install with python -m pip install -e
-".[dev]". Run the commands under README or make check. Windows contributors can invoke
-the Python module commands directly without Make.
+Without Make, use the equivalent Python commands in README. Changes should include
+behavioral tests and updates to the affected technical specification.
 
-Before submitting: Ruff lint/format, strict mypy, pytest, the foundation link/structure
-checker and a Git diff/secret review. Tests must exercise behavior/invariants, not mirror
-implementation lines. An empty test directory is not a passing test suite. Integration,
-property-based, security, differential and benchmark suites must be added with their
-relevant phase; never report unrun checks as passed.
+Keep the component boundaries in [ARCHITECTURE](ARCHITECTURE.md). Shared contracts belong
+in core, database-specific operations in adapters, and orchestration in services. The
+frontend framework is undecided.
 
-Use typed async boundaries, explicit timeouts/cancellation/load limits, immutable versioned
-contracts and stable sanitized errors. Component imports should flow through core ports.
-Use SQLGlot ASTs and allowlists in future SQL code, bound values rather than interpolation,
-and read-only accounts. Do not log raw requests or database driver exceptions.
+Use typed interfaces, bounded asynchronous I/O, parameter binding and stable sanitized
+errors. Unknown authorization, unsupported SQL or stale verification must fail closed.
+Do not add a public raw-SQL execution path or write access for operational source accounts.
 
-## Changes and review
+Tests and examples use synthetic data. Keep raw PII, query literals, credentials, keys and
+unmasked responses out of Git, logs and audit events. Cryptographic keys have separate
+purposes and custody; preserve HMAC domain/key versions and checkpoint verification history.
 
-Each contribution should state the concrete behavior, expected-outcome mapping, phase,
-threat assumptions, validation commands/results and material limitations. Include doc
-updates and independent expected outputs when semantics change. Increment relevant
-policy/rule/contract versions and identify invalidated artifacts.
+Before submitting, run lint/format, strict types, tests, packaging and the foundation
+checker. Describe the changed behavior, actual validation, supported scope and limitations.
+Update dependency/version invalidation when policy or database semantics change.
 
-Use synthetic data with independent hand-reviewed labels, including ambiguous names,
-rare PII, NULLs and format variations. Do not copy customer records even after superficial
-masking. Avoid new dependencies without documented need and compatibility checks.
-
-No contributor may select a licence, push, publish, configure a remote, change repository
-settings or claim phase completion without the required authorization and evidence.
+Security reports follow [SECURITY](SECURITY.md). This project uses the existing [MIT licence](LICENSE).

@@ -38,7 +38,7 @@ docs/api docs/deployment assets/branding assets/diagrams assets/screenshots
 .github/workflows .github/ISSUE_TEMPLATE
 """.split()
 REQUIRED_FILES = """
-README.md AGENTS.md ARCHITECTURE.md SECURITY.md ROADMAP.md CONTRIBUTING.md CHANGELOG.md
+README.md ARCHITECTURE.md SECURITY.md ROADMAP.md CONTRIBUTING.md CHANGELOG.md
 pyproject.toml Makefile compose.yaml .env.example .gitignore .dockerignore
 src/procognito/__init__.py src/procognito/main.py src/procognito/core/config.py
 src/procognito/core/interfaces.py src/procognito/core/exceptions.py src/procognito/core/constants.py
@@ -127,7 +127,7 @@ def check() -> list[str]:
     if mermaid_count != 6:
         errors.append(f"Expected six design diagrams, found {mermaid_count}")
     print(f"Checked {len(files)} files, {markdown_count} Markdown files, {mermaid_count} diagrams.")
-    print("Local file links, syntax, boundary and obvious-secret checks only; see report limits.")
+    print("Checked local links, syntax, core imports and obvious secret patterns.")
     return errors
 
 
