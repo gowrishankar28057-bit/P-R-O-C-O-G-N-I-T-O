@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "procognito"
+version = "0.1.0.dev0"
+description = "PROCOGNITO database privacy gateway — Phase 01 foundation"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+authors = [{name = "PARADOX ZERO"}]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["fastapi>=0.135,<1", "uvicorn>=0.34,<1"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<10",
+  "httpx>=0.28,<1",
+  "ruff>=0.11,<1",
+  "mypy>=1.15,<2",
+  "build>=1.2,<2",
+  "PyYAML>=6,<7",
+]
+rules = ["google-re2>=1.1,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/procognito"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "integration: requires real PostgreSQL and MySQL fixtures",
+  "differential: compares dialects against an independent reference",
+  "security: adversarial tests for security invariants",
+  "property_based: Hypothesis-based invariant tests (future dependency)",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"scripts/check_foundation.py" = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/procognito"]

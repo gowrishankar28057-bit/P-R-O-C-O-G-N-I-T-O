@@ -1,0 +1,23 @@
+name: Sanitized bug report
+description: Report a defect with synthetic data; private vulnerabilities follow SECURITY.md.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include PII, credentials, source SQL literals or exploit details for live systems."
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Synthetic reproduction and affected component/version
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Commands, actual results and limitations

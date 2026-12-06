@@ -1,0 +1,237 @@
+PROCOGNITO/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml
+│   │   ├── config.yml
+│   │   └── feature_request.yml
+│   ├── workflows/
+│   │   └── foundation.yml
+│   └── pull_request_template.md
+├── assets/
+│   ├── branding/
+│   │   └── README.md
+│   ├── diagrams/
+│   │   └── README.md
+│   ├── screenshots/
+│   │   └── README.md
+│   └── README.md
+├── benchmarks/
+│   ├── acquisition/
+│   │   └── README.md
+│   ├── classification/
+│   │   └── README.md
+│   ├── cross_database/
+│   │   └── README.md
+│   ├── query_latency/
+│   │   └── README.md
+│   └── README.md
+├── datasets/
+│   ├── generators/
+│   │   └── README.md
+│   ├── ground_truth/
+│   │   └── README.md
+│   ├── schemas/
+│   │   └── README.md
+│   ├── synthetic/
+│   │   └── README.md
+│   └── README.md
+├── docs/
+│   ├── algorithms/
+│   │   ├── acquisition.md
+│   │   └── classification.md
+│   ├── api/
+│   │   └── README.md
+│   ├── architecture/
+│   │   ├── apcc_verification.md
+│   │   ├── audit_integrity.md
+│   │   ├── authorization.md
+│   │   ├── capability_fingerprints.md
+│   │   ├── components.md
+│   │   ├── decisions.md
+│   │   ├── dependencies.md
+│   │   ├── evidencegraph.md
+│   │   ├── foundation_plan.md
+│   │   ├── interface_contracts.md
+│   │   ├── masking_semantics.md
+│   │   ├── repository_tree.txt
+│   │   └── sql_subset.md
+│   ├── competitive_analysis/
+│   │   ├── datasunrise_guardium_immuta.md
+│   │   ├── oracle_microsoft_snowflake.md
+│   │   ├── README.md
+│   │   └── research_context.md
+│   ├── deployment/
+│   │   └── requirements.md
+│   ├── threat_model/
+│   │   ├── lockdown.md
+│   │   ├── model.md
+│   │   └── residual_risks.md
+│   ├── validation/
+│   │   ├── benchmarks.md
+│   │   ├── environment-win-py311.txt
+│   │   ├── methodology.md
+│   │   └── phase01_report.md
+│   └── README.md
+├── frontend/
+│   └── README.md
+├── infra/
+│   ├── certificates/
+│   │   └── README.md
+│   ├── docker/
+│   │   ├── Dockerfile
+│   │   └── README.md
+│   ├── networking/
+│   │   └── README.md
+│   ├── vault/
+│   │   └── README.md
+│   └── README.md
+├── policies/
+│   ├── masking/
+│   │   └── README.md
+│   ├── roles/
+│   │   └── README.md
+│   ├── sensitivity/
+│   │   ├── README.md
+│   │   └── rule_candidates.json
+│   ├── tasks/
+│   │   └── README.md
+│   └── README.md
+├── scripts/
+│   ├── check_foundation.py
+│   ├── check_re2_rules.py
+│   └── README.md
+├── src/
+│   └── procognito/
+│       ├── acquisition/
+│       │   ├── pax_x/
+│       │   │   ├── __init__.py
+│       │   │   ├── concurrency.py
+│       │   │   ├── incremental.py
+│       │   │   ├── metadata.py
+│       │   │   └── sampling.py
+│       │   ├── sec_x/
+│       │   │   ├── __init__.py
+│       │   │   ├── catalogue.py
+│       │   │   ├── coverage.py
+│       │   │   ├── fingerprints.py
+│       │   │   └── relationships.py
+│       │   └── __init__.py
+│       ├── adapters/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── connection_manager.py
+│       │   ├── mysql.py
+│       │   └── postgresql.py
+│       ├── api/
+│       │   ├── middleware/
+│       │   │   ├── __init__.py
+│       │   │   └── README.md
+│       │   ├── routes/
+│       │   │   ├── __init__.py
+│       │   │   └── README.md
+│       │   ├── schemas/
+│       │   │   ├── __init__.py
+│       │   │   └── README.md
+│       │   └── __init__.py
+│       ├── audit/
+│       │   ├── evidencegraph/
+│       │   │   ├── __init__.py
+│       │   │   ├── checkpoints.py
+│       │   │   ├── events.py
+│       │   │   ├── graph.py
+│       │   │   ├── integrity.py
+│       │   │   ├── provenance.py
+│       │   │   └── replay.py
+│       │   └── __init__.py
+│       ├── compiler/
+│       │   ├── apcc/
+│       │   │   ├── __init__.py
+│       │   │   ├── capabilities.py
+│       │   │   ├── compiler.py
+│       │   │   ├── contracts.py
+│       │   │   ├── optimizer.py
+│       │   │   └── revalidation.py
+│       │   └── __init__.py
+│       ├── core/
+│       │   ├── __init__.py
+│       │   ├── config.py
+│       │   ├── constants.py
+│       │   ├── exceptions.py
+│       │   └── interfaces.py
+│       ├── engines/
+│       │   ├── aegis/
+│       │   │   ├── __init__.py
+│       │   │   ├── authorization.py
+│       │   │   ├── record_scope.py
+│       │   │   ├── roles.py
+│       │   │   └── tasks.py
+│       │   ├── phantom/
+│       │   │   ├── __init__.py
+│       │   │   ├── leakage_checks.py
+│       │   │   ├── output_validation.py
+│       │   │   └── plan_validation.py
+│       │   ├── prism/
+│       │   │   ├── __init__.py
+│       │   │   ├── classifier.py
+│       │   │   ├── detectors.py
+│       │   │   ├── predicates.py
+│       │   │   ├── routing.py
+│       │   │   └── validators.py
+│       │   ├── sentinel/
+│       │   │   ├── __init__.py
+│       │   │   ├── dependencies.py
+│       │   │   ├── parser.py
+│       │   │   └── query_guard.py
+│       │   ├── veil/
+│       │   │   ├── __init__.py
+│       │   │   ├── hashing.py
+│       │   │   ├── partial_mask.py
+│       │   │   ├── redaction.py
+│       │   │   └── rewriting.py
+│       │   └── __init__.py
+│       ├── security/
+│       │   ├── lockdown/
+│       │   │   ├── __init__.py
+│       │   │   ├── configuration.py
+│       │   │   ├── credentials.py
+│       │   │   ├── drift.py
+│       │   │   ├── identity.py
+│       │   │   └── revocation.py
+│       │   └── __init__.py
+│       ├── services/
+│       │   ├── __init__.py
+│       │   ├── discovery_service.py
+│       │   ├── query_service.py
+│       │   └── verification_service.py
+│       ├── __init__.py
+│       ├── main.py
+│       └── py.typed
+├── tests/
+│   ├── differential/
+│   │   └── README.md
+│   ├── fixtures/
+│   │   └── README.md
+│   ├── integration/
+│   │   └── README.md
+│   ├── property_based/
+│   │   └── README.md
+│   ├── security/
+│   │   └── README.md
+│   ├── unit/
+│   │   └── test_foundation.py
+│   └── README.md
+├── .dockerignore
+├── .env.example
+├── .gitattributes
+├── .gitignore
+├── AGENTS.md
+├── ARCHITECTURE.md
+├── CHANGELOG.md
+├── compose.yaml
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── pyproject.toml
+├── README.md
+├── ROADMAP.md
+└── SECURITY.md

@@ -1,0 +1,20 @@
+name: Phase-scoped proposal
+description: Propose a change consistent with the component architecture.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and expected-outcome mapping
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Component, roadmap phase, dependencies and rejected alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Security assumptions and planned acceptance evidence

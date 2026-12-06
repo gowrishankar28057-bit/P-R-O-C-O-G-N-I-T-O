@@ -1,0 +1,21 @@
+{
+  "version": "design-v0",
+  "enabled": false,
+  "notice": "Syntax fixtures only. No classifier or policy loader consumes these candidates. Format evidence is not proof of identity or complete sensitivity coverage.",
+  "candidates": [
+    {
+      "id": "pan-shape-candidate",
+      "label": "PII_HIGH",
+      "pattern": "[A-Z]{5}[0-9]{4}[A-Z]",
+      "synthetic_matches": ["ZZZZZ0000Z"],
+      "synthetic_nonmatches": ["synthetic-pan", "ZZZZZ00000"]
+    },
+    {
+      "id": "twelve-digit-candidate",
+      "label": "PII_HIGH",
+      "pattern": "[0-9]{12}",
+      "synthetic_matches": ["000000000000"],
+      "synthetic_nonmatches": ["00000000000", "0000 0000 0000"]
+    }
+  ]
+}

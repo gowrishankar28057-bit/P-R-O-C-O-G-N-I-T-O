@@ -221,3 +221,41 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PROCOGNITO foundation and sensitive artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.csr
+*.der
+*credentials*.json
+*secrets*.json
+datasets/synthetic/*
+!datasets/synthetic/README.md
+*.sql.gz
+*.dump
+*.sqlite*
+*.db
+node_modules/
+frontend/dist/
+benchmark-results/
+.DS_Store
+Thumbs.db
